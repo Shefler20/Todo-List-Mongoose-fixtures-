@@ -1,10 +1,13 @@
 import express from "express";
 import * as mongoose from "mongoose";
+import usersRouter from "./routes/users";
 
 const app = express();
 const port = 8000;
 
 app.use(express.json());
+
+app.use("/users", usersRouter);
 
 const run = async () => {
     await mongoose.connect("mongodb://localhost/Todo-List");
